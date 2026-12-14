@@ -1,6 +1,4 @@
 node_modules/
-.data/
-.env
 dist/
 *.db
 *.db-shm
@@ -9,4 +7,5 @@ dist/
 *.log
 err.txt
 out.txt
+.env
 models/
