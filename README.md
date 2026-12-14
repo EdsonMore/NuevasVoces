@@ -87,29 +87,26 @@ verificar la consola antes de repetir o recuperar los cambios.
 
 ## Almacenamiento
 
-Por defecto se utiliza un archivo JSON con escritura atómica dentro de .data/.
-Solo un servidor puede abrir cada archivo a la vez.
+### Archivos locales (opción predeterminada)
 
-Para Supabase:
+La demostración guarda los datos en `.data/demo.json` y el modo real en
+`.data/live.json`. Para cambiar la carpeta, definir `DATA_DIR`. Las escrituras
+son atómicas y solo un servidor puede abrir cada archivo a la vez.
 
-1. Ejecutar supabase/schema.sql en el SQL Editor del proyecto.
-2. Copiar el archivo de ejemplo y abrir la configuración:
+### Supabase (opcional, solo para el modo real)
 
-~~~powershell
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-notepad .env
-~~~
+1. Ejecutar [schema.sql](supabase/schema.sql) en el editor SQL de Supabase.
+2. En el archivo `.env` creado al [configurar la consola](#configurar-y-ejecutar-con-la-consola),
+   completar `SUPABASE_URL` con la URL del proyecto y `SUPABASE_SECRET_KEY`
+   con una clave de servidor que empiece por `sb_secret_`.
+3. Guardar el archivo, iniciar o reiniciar el modo real y comprobar que la
+   terminal muestre “almacenamiento supabase”.
+4. Crear una obra y buscar en Table Editor la fila `itaca` de la tabla
+   `sound_workspaces`. Si se configuró `WORKSPACE_ID`, buscar ese identificador.
 
-3. Completar SUPABASE_URL con la URL del proyecto y SUPABASE_SECRET_KEY con una
-   clave del servidor que comience por sb_secret_. Guardar y ejecutar el modo
-   real indicado arriba.
-4. Comprobar que la terminal muestre “almacenamiento supabase”. Crear una obra
-   desde la aplicación y comprobar la fila itaca en Table Editor,
-   tabla sound_workspaces. WORKSPACE_ID permite elegir otro identificador.
-
-El servidor carga .env automáticamente con Node.js. Las variables definidas en
-PowerShell tienen prioridad sobre las del archivo. Reiniciar el servidor después
-de modificar la configuración. El archivo .env está excluido de Git.
+El servidor carga `.env` al iniciar, no `.env.local`. Las variables definidas
+en PowerShell tienen prioridad. Reiniciar el servidor después de modificar la
+configuración. No subir archivos con claves a Git.
 
 La clave se queda en el servidor. Se utiliza la API REST con el fetch nativo.
 La tabla sound_workspaces contiene obras, asignaciones, escenas y propuestas
